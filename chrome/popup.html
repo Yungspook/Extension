@@ -1,0 +1,77 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>PingPulse</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <style>
+      :root{--bg:#0f1720;--card:#0b1220;--muted:#9aa4b2;--accent:#4fd1c5;--good:#22c55e;--warn:#f59e0b;--bad:#ef4444}
+      html,body{height:100%;margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:linear-gradient(180deg,#071020, #0b1220);color:#e6eef6}
+      .wrap{padding:12px;width:360px;box-sizing:border-box}
+      header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+      h1{font-size:16px;margin:0}
+      .controls{display:flex;gap:8px}
+      input[type=text]{flex:1;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit}
+      button{background:var(--accent);border:none;padding:8px 10px;border-radius:8px;color:#042022;cursor:pointer}
+      .list{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+      .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);display:flex;flex-direction:column;gap:6px}
+      .row{display:flex;justify-content:space-between;align-items:center}
+      .meta{font-size:12px;color:var(--muted)}
+      .badge{padding:4px 8px;border-radius:999px;font-weight:600;font-size:12px}
+      .badge.good{background:rgba(34,197,94,0.12);color:var(--good)}
+      .badge.warn{background:rgba(245,158,11,0.08);color:var(--warn)}
+      .badge.bad{background:rgba(239,68,68,0.08);color:var(--bad)}
+      .small{font-size:13px}
+      .muted{color:var(--muted)}
+      .center{display:flex;gap:8px;align-items:center}
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>PingPulse</h1>
+        <div class="muted">Network quick-check</div>
+      </header>
+
+      <div class="controls">
+        <input id="hostInput" type="text" placeholder="Enter host or URL (example.com or https://example.com)" />
+        <button id="testBtn">Test</button>
+      </div>
+
+      <div id="list" class="list">
+        <div class="card"><div class="row"><div class="small">No servers yet — add one above or use the Add Server button below.</div></div></div>
+      </div>
+
+      <div style="margin-top:12px" class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <div style="font-weight:700">Device Lookup</div>
+          <div class="meta">Find MAC/vendor or IP info</div>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:8px">
+          <input id="deviceInput" type="text" placeholder="Enter IP (192.168.1.10) or MAC (AA:BB:CC:DD:EE:FF)" />
+          <button id="deviceFind">Find</button>
+        </div>
+        <div id="deviceResult" class="muted small">Note: browser extensions cannot read router ARP tables or probe MACs directly. Provide an IP or MAC to look up vendor/location where possible. Geolocation (ISP/city/region/country) is available for public IPs only; private LAN addresses won't be geolocated.</div>
+      </div>
+
+        <div style="margin-top:10px" class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <div style="font-weight:700">Subnet Calculator</div>
+            <div class="meta">Enter network or CIDR (e.g. 192.168.1.0/24)</div>
+          </div>
+          <div style="display:flex;gap:8px;margin-bottom:8px">
+            <input id="cidrInput" type="text" placeholder="Network (e.g. 10.0.0.0/24 or 192.168.1.0 24)" />
+            <button id="calcSubnet">Calculate</button>
+          </div>
+          <div id="subnetResult" class="muted small">Enter a CIDR and click Calculate to see network, broadcast, usable hosts and masks.</div>
+        </div>
+
+      <div style="margin-top:10px;display:flex;gap:8px">
+        <button id="add">Add Server</button>
+        <button id="refresh">Refresh</button>
+      </div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+  </html>
